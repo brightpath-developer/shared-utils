@@ -13,5 +13,8 @@ func Round(dollars float64) int64 {
 
 // Format prints cents as dollars.
 func Format(cents int64) string {
+	if cents < 0 {
+		return "-" + Format(-cents)
+	}
 	return fmt.Sprintf("$%d.%02d", cents/100, cents%100)
 }
