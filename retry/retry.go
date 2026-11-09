@@ -3,7 +3,7 @@ package retry
 
 import "time"
 
-// Do calls fn (never, if attempts is 0) up to attempts times, sleeping base*2^i between tries.
+// Do calls fn up to attempts times, sleeping base doubled each time between tries.
 func Do(attempts int, base time.Duration, fn func() error) error {
 	var err error
 	for i := 0; i < attempts; i++ {
